@@ -1,0 +1,20 @@
+services:
+  app:
+    build:
+      context: .
+      dockerfile: Dockerfile
+
+    container_name: nestjs-siem-dashboard
+
+    ports:
+      - "3000:3000"
+
+    environment:
+      PORT: 3000
+
+      DATABASE_URL: postgres://backend_user:secretpassword@host.docker.internal:5432/siem_db
+
+      ELASTIC_NODE: http://host.docker.internal:9200
+
+    extra_hosts:
+      - "host.docker.internal:host-gateway"

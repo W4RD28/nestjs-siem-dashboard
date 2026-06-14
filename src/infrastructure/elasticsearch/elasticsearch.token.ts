@@ -1,0 +1,3 @@
+export const ELASTICSEARCH_CLIENT = Symbol(
+  'ELASTICSEARCH_CLIENT',
+);
